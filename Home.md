@@ -10,6 +10,55 @@ where ![etas](http://mathurl.com/yaa45s3v.png) are the parameter vectors. For as
 ![reduced problem](http://mathurl.com/yb9bgb7q.png)  
 where ![t_star](http://mathurl.com/y88v5ahc.png) is a finite value. The value of ![t_star](http://mathurl.com/y88v5ahc.png) can be calculated using the maximum output admissible set (MOAS) for the reduced system. 
 
-***
 # Example
-This example shows how to use this toolbox to solve MPC problems for a linear time-invariant (LTI) system. Consider a quadruple integrator with the following MPC parameters
+This example shows how to use this toolbox to solve MPC problems for a linear time-invariant (LTI) system. 
+##  Define system
+We first define our system, its bounds and the MPC parameters in the function _defineSystem_
+```
+% system matrices in continuous time
+Ac = [0,1,0,0;
+      0,0,1,0;
+      0,0,0,1;
+      0,0,0,0];
+Bc = [0;0;0;1;];
+
+% state and input constriants
+sys.Cxu = [1 0 0 0 0
+           0 0 0 0 1];   
+sys.b_l = [-.1; -0.5];
+sys.b_u = [10; 0.5];
+
+% MPC cost matrices
+sys.Q = diag([1 1 1 1]);
+sys.R = 0.05;
+```
+The system represents a quadruple integrator. The first state of the system and the control input have lower and upper bounds on them. The initial condition and the sampling time for discretization can also be set in the function _defineSystem_.
+
+## Define approximation 
+The parameterization of input and state trajectories can be performed using Laguerre basis functions. The functions are defined using a decay rate and the number of basis functions. These can be set in the function _defineApproximation_.
+```
+% decay rate
+apx.alpha = 0.7;               
+
+% number of basis functions
+apx.s     = 9;    
+```
+## Generate maximum output admissible set
+The next step is to generate a MOAS for the system to obtain the value of ![t_star](http://mathurl.com/y88v5ahc.png). Finding the exact value of ![t_star](http://mathurl.com/y88v5ahc.png) can be time intensive, and hence we approximate it within a selected window. The window size can be set in the function _generateMOAS_
+```
+% Window size to estimate t_star 
+window = 50;
+
+% Maximum value of t_star the algorithm can converge to
+max_size = 1600;  
+```
+## Generate MPC solver and perform closed loop simulation
+In the next step, we generate the MPC solver. The tolerances and the maximum number of iterations used can be set in the function _generateSolver_. 
+```
+tolMin  = 1e-9;     % minimum tolerance for constraint check
+tolMax  = 1e-5;     % maximum tolerance for constraint check
+MAXITER = 50;       % maximum number of iterations of active-set method
+```
+The function initializes the solver with the given settings, and returns a handle to the solver. 
+
+Finally, the closed loop simulation can be run using the function _simulatepdMPC_. The resulting state and input trajectories are outputs of this function. 
