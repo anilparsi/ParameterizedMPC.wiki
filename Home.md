@@ -62,3 +62,8 @@ MAXITER = 50;       % maximum number of iterations of active-set method
 The function initializes the solver with the given settings, and returns a handle to the solver. 
 
 Finally, the closed loop simulation can be run using the function _simulatepdMPC_. The resulting state and input trajectories are outputs of this function. 
+
+# Active set solver
+An active set method was developed to solve the quadratic programming problems encountered while implementing the parameterized model predictive control (MPC) algorithm. This method is a modification on the standard active set method, and performs better when the number of constraints is higher when compared to the number of variables. 
+
+The active set method is implemented using a C++ interface, which is documented [here](https://anilparsi.github.io/ParameterizedMPC/html/index.html). The toolbox generates a mex-file which can be used from MATLAB to solve MPC problems. 
