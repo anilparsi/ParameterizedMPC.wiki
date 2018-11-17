@@ -6,7 +6,7 @@ In the standard MPC approach, we truncate the prediction horizon to obtain a fin
 
 In the proposed parameterized MPC approach, we approximate the state and input trajectories with basis functions as  
 ![approximation](http://mathurl.com/y83tkq5x.png)  
-where ![etas](http://mathurl.com/yaa45s3v.png) are the parameter vectors. For asymptotically stable systems, the optimization problem can be reduced to  
+where ![etas](http://mathurl.com/yaa45s3v.png) are the parameter vectors. Using the approximation, the optimization problem can be reduced to  
 ![reduced problem](http://mathurl.com/yb9bgb7q.png)  
 where ![t_star](http://mathurl.com/y88v5ahc.png) is a finite value. The value of ![t_star](http://mathurl.com/y88v5ahc.png) can be calculated using the maximum output admissible set (MOAS) for the parameterized system. The reduced problem is a standard quadratic program with a finite number of dimensions and constraints. In this toolbox, we use an active set method to solve this quadratic program. 
 
