@@ -58,7 +58,7 @@ apx.s     = 9;
 This fully defines the matrix ![M](http://mathurl.com/ybjnyob.png) and the initial condition ![tau0](http://mathurl.com/ydf78o7h.png) as introduced above.
 
 ## Generate maximum output admissible set
-The next step is to generate a MOAS for the system to obtain the value of ![t_star](http://mathurl.com/y88v5ahc.png). Finding the exact value of ![t_star](http://mathurl.com/y88v5ahc.png) can be time intensive, and hence we approximate it within a selected window. The window size can be set in the function _generateMOAS_
+The next step is to compute the value of ![t_star](http://mathurl.com/y88v5ahc.png). Finding the exact value of ![t_star](http://mathurl.com/y88v5ahc.png) is computationally intensive. We therefore implemented a branch-and-bound algorithm to obtain an upper bound approximation. Its parameters are specified in the function _generateMOAS_, where the absolute tolerance (number of time indices) is specified by _window_. The algorithm requires also an upper bound on ![t_star](http://mathurl.com/y88v5ahc.png), given by _max_size_.
 ```
 % Window size to estimate t_star 
 window = 50;
