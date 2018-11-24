@@ -1,6 +1,6 @@
 # Introduction
 We aim at approximating the following optimization problem
-![original problem](http://mathurl.com/ybqmeodd.png)  
+![original problem](http://mathurl.com/yct325fp.png)  
 
 where ![xk](http://mathurl.com/y9g5cbgm.png) is the state, ![uk](http://mathurl.com/y8s3days.png) the input, and ![x0](http://mathurl.com/232uu9z.png) the initial state of the system. The symmetric positive definite matrices ![Q](http://mathurl.com/lzhndgq.png) and ![R](http://mathurl.com/yajnqbx.png) define the running cost, ![A](http://mathurl.com/25htm3r.png) and ![B](http://mathurl.com/32nxjf3.png) the system's dynamics, and ![Cx](http://mathurl.com/y7969jkl.png), ![Cu](http://mathurl.com/y8lvfu5d.png), ![bl](http://mathurl.com/ya6gyv9z.png), and ![bu](http://mathurl.com/y8sxa5w8.png) the constraints. 
 In the standard MPC approach, the prediction horizon is truncated for obtaining a finite&#8209;dimensional optimization problem. 
