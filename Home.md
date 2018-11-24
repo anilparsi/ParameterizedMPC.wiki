@@ -24,7 +24,7 @@ The above optimization problem is a standard quadratic program with a finite num
 # Example
 This example shows how to use the toolbox to design a MPC controller for a linear time-invariant system with linear constraints. The toolbox uses a MATLAB interface to set up the problem. The file _main.m_ outlines how to define the system dynamics, design the MPC controller, and perform closed-loop simulations. 
 
-##  Define system
+##  Define the optimization problem
 We first define our system, its constraints and the running cost in the function _defineSystem_
 ```
 % system matrices in continuous time
@@ -58,7 +58,7 @@ apx.s     = 9;
 This fully defines the matrix ![M](http://mathurl.com/ybjnyob.png) and the initial condition ![tau0](http://mathurl.com/ydf78o7h.png) as introduced above.
 
 ## Generate maximum output admissible set
-The next step is to compute the value of ![t_star](http://mathurl.com/y88v5ahc.png). Finding the exact value of ![t_star](http://mathurl.com/y88v5ahc.png) is computationally intensive. We therefore implemented a branch-and-bound algorithm to obtain an upper bound approximation. Its parameters are specified in the function _generateMOAS_, where the absolute tolerance (number of time indices) is specified by _window_. The algorithm requires also an upper bound on ![t_star](http://mathurl.com/y88v5ahc.png), given by _max_size_.
+The next step is to compute the value of ![t_star](http://mathurl.com/y88v5ahc.png). Finding the exact value of ![t_star](http://mathurl.com/y88v5ahc.png) is computationally intensive. We therefore implemented a branch-and-bound algorithm to obtain an upper bound approximation. The parameters of the algorithm are specified in the function _generateMOAS_, where the absolute tolerance (number of time indices) is specified by the variable _window_. The algorithm requires also an upper bound on ![t_star](http://mathurl.com/y88v5ahc.png), given by the variable _max_size_.
 ```
 % Window size to estimate t_star 
 window = 50;
@@ -66,18 +66,20 @@ window = 50;
 % Maximum value of t_star the algorithm can converge to
 max_size = 1600;  
 ```
-## Generate MPC solver and perform closed loop simulation
+Note that if the value of ![t_star](http://mathurl.com/y88v5ahc.png) exceeds _max_size_, the algorithm will terminate early and return _max_size_. In that case, closed-loop stability and recursive feasibility are not guaranteed.
+
+## Generate MPC solver and perform closed-loop simulation
 In the next step, we generate the MPC solver. The tolerances and the maximum number of iterations used can be set in the function _generateSolver_. 
 ```
 tolMin  = 1e-9;     % minimum tolerance for constraint check
 tolMax  = 1e-5;     % maximum tolerance for constraint check
 MAXITER = 50;       % maximum number of iterations of active-set method
 ```
-The function initializes the solver with the given settings, and returns a handle to the solver. 
+All the tolerances are absolute. The function initializes the solver with the given settings, and returns a handle to the solver. 
 
-Finally, the closed loop simulation can be run using the function _simulatepdMPC_. The resulting state and input trajectories are outputs of this function. 
+Finally, the closed-loop simulation can be run using the function _simulatepdMPC_, which returns the resulting state and input trajectories. 
 
 # Active set solver
-An active set method was developed to solve the quadratic programming problems encountered while implementing the parameterized model predictive control (MPC) algorithm. This method is a modification on the standard active set method, and performs better when the number of constraints is higher when compared to the number of variables. 
+An active set method was developed to solve the above quadratic programming problems. This method is a modification on the standard active set method, and tailored to problems that have a high number of constraints. 
 
-The active set method is implemented using a C++ interface, which is documented [here](https://anilparsi.github.io/ParameterizedMPC/html/index.html). The toolbox generates a mex-file which can be used from MATLAB to solve MPC problems. 
+The active set method is implemented in C++. The source code is documented [here](https://anilparsi.github.io/ParameterizedMPC/html/index.html). We also provide a mex-interface in order to run the active set solver through MATLAB. 
