@@ -1,7 +1,7 @@
 # Introduction
 We aim at approximating the following optimization problem
 ![original problem](http://mathurl.com/y9ynemqs.png)  
-where ![x0](http://mathurl.com/232uu9z.png) is the initial state of the system, ![Q](http://mathurl.com/ycvdq9ck) and ![R](http://mathurl.com/y6vvb4v9) define the running cost, A and B the system's dynamics, and C_x, C_u, b_l, and b_u the constraints. 
+where ![x0](http://mathurl.com/232uu9z.png) is the initial state of the system, ![Q](http://mathurl.com/ycvdq9ck) and ![R](http://mathurl.com/yajnqbx) define the running cost, A and B the system's dynamics, and C_x, C_u, b_l, and b_u the constraints. 
 In the standard MPC approach, the prediction horizon is truncated for obtaining a finite&#8209;dimensional optimization problem. 
 
 In contrast, we approximate the state and input trajectories with basis functions as  
