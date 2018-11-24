@@ -12,11 +12,11 @@ where ![etas](http://mathurl.com/yaa45s3v.png) are the parameter vectors and ![t
 
 ![M](http://mathurl.com/y82h7elm.png)
 
-for some stable matrix ![M](http://mathurl.com/ybjnyob.png). The matrix ![M](http://mathurl.com/ybjnyob.png) can be seen as a design parameter. Using the approximation, the optimization problem can be reduced to
+for some stable matrix ![M](http://mathurl.com/ybjnyob.png). The matrix ![M](http://mathurl.com/ybjnyob.png) and the initial condition ![tau0](http://mathurl.com/ydf78o7h.png) fully define the basis functions. As a result, the optimization problem is approximated by
 
 ![reduced problem](http://mathurl.com/y8ynqokl.png)
 
-where ![t_star](http://mathurl.com/y88v5ahc.png) is finite value. The value of ![t_star](http://mathurl.com/y88v5ahc.png) can be calculated using the maximum output admissible set (MOAS) for the parameterized system. The reduced problem is a standard quadratic program with a finite number of dimensions and constraints. In this toolbox, we use an active set method to solve this quadratic program. 
+where ![t_star](http://mathurl.com/y88v5ahc.png) is finite. The value of ![t_star](http://mathurl.com/y88v5ahc.png) can be determined using the maximum output admissible set (MOAS) for the parameterized system. The reduced problem is a standard quadratic program with a finite number of dimensions and constraints. In this toolbox, we use an active set method to solve this quadratic program. 
 
 # Example
 This example shows how to use this toolbox to solve MPC problems for a linear time-invariant (LTI) system. The toolbox uses a MATLAB interface to set up the problem. The file _main.m_ gives a stepwise procedure to formulate MPC problems and perform closed loop simulations, which is described here.
