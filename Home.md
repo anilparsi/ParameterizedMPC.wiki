@@ -80,6 +80,6 @@ All the tolerances are absolute. The function initializes the solver with the gi
 Finally, the closed-loop simulation can be run using the function _simulatepdMPC_, which returns the resulting state and input trajectories. 
 
 # Active set solver
-An active set method was developed to solve the above quadratic programming problems. This method is a modification on the standard active set method, and tailored to problems that have a high number of constraints. 
+An active set method was developed to solve the above quadratic programming problems. This method is a modification of the standard active set method, and tailored to problems that have a high number of constraints. 
 
-The active set method is implemented in C++. The source code is documented [here](https://anilparsi.github.io/ParameterizedMPC/html/index.html). We also provide a mex-interface in order to run the active set solver through MATLAB. 
+The active set method is implemented in C++. The source code is documented [here](https://anilparsi.github.io/ParameterizedMPC/html/index.html).
