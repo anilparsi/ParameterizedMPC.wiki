@@ -49,7 +49,7 @@ sys.R = 0.05;
 The system represents a quadruple integrator. The first state of the system and the control input have lower and upper bounds. The initial condition and the sampling time for discretization can also be set in the function _defineSystem_.
 
 ## Define approximation 
-The parameterization of input and state trajectories can be performed using Laguerre basis functions. The functions are defined using a decay rate and the number of basis functions. These can be set in the function _defineApproximation_.
+The parameterization of input and state trajectories can be performed using Laguerre basis functions. The functions are defined using a decay rate (in è[s](http://mathurl.com/yb6m6kz8.png)) and the number of basis functions. These can be set in the function _defineApproximation_.
 ```
 % decay rate
 apx.alpha = 0.7;               
