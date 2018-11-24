@@ -1,7 +1,7 @@
 # Introduction
-In model predictive control (MPC), we solve the following optimization problem at each time step
+We aim at approximating the following optimization problem
 ![original problem](http://mathurl.com/y9ynemqs.png)  
-where ![x0](http://mathurl.com/232uu9z.png) is the initial state of the system. 
+where ![x0](http://mathurl.com/232uu9z.png) is the initial state of the system, Q and R define the running cost, A, B the system's dynamics, and C_x, C_u, and b the constraints. 
 In the standard MPC approach, we truncate the prediction horizon to obtain a finite&#8209;dimensional optimization problem. 
 
 In the proposed parameterized MPC approach, we approximate the state and input trajectories with basis functions as  
