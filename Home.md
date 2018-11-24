@@ -22,9 +22,10 @@ where ![t_star](http://mathurl.com/y88v5ahc.png) is finite. The value of ![t_sta
 The above optimization problem is a standard quadratic program with a finite number of dimensions and constraints. This toolbox implements an active set method to solve the above quadratic program. The toolbox consists of C++ code that runs platform independently and does not depend on external libraries. It is thus well-suited for embedded systems.
 
 # Example
-This example shows how to use this toolbox to design a MPC controller for a linear time-invariant system with linear constraints. The toolbox uses a MATLAB interface to set up the problem. The file _main.m_ outlines how to define the system dynamics, design the MPC controller, and perform closed-loop simulations. 
+This example shows how to use the toolbox to design a MPC controller for a linear time-invariant system with linear constraints. The toolbox uses a MATLAB interface to set up the problem. The file _main.m_ outlines how to define the system dynamics, design the MPC controller, and perform closed-loop simulations. 
+
 ##  Define system
-We first define our system, its bounds and the MPC parameters in the function _defineSystem_
+We first define our system, its constraints and the running cost in the function _defineSystem_
 ```
 % system matrices in continuous time
 Ac = [0,1,0,0;
@@ -43,7 +44,7 @@ sys.b_u = [10; 0.5];
 sys.Q = diag([1 1 1 1]);
 sys.R = 0.05;
 ```
-The system represents a quadruple integrator. The first state of the system and the control input have lower and upper bounds on them. The initial condition and the sampling time for discretization can also be set in the function _defineSystem_.
+The system represents a quadruple integrator. The first state of the system and the control input have lower and upper bounds. The initial condition and the sampling time for discretization can also be set in the function _defineSystem_.
 
 ## Define approximation 
 The parameterization of input and state trajectories can be performed using Laguerre basis functions. The functions are defined using a decay rate and the number of basis functions. These can be set in the function _defineApproximation_.
@@ -54,6 +55,8 @@ apx.alpha = 0.7;
 % number of basis functions
 apx.s     = 9;    
 ```
+This fully defines the matrix ![M](http://mathurl.com/ybjnyob.png) and the initial condition ![tau0](http://mathurl.com/ydf78o7h.png) as introduced above.
+
 ## Generate maximum output admissible set
 The next step is to generate a MOAS for the system to obtain the value of ![t_star](http://mathurl.com/y88v5ahc.png). Finding the exact value of ![t_star](http://mathurl.com/y88v5ahc.png) can be time intensive, and hence we approximate it within a selected window. The window size can be set in the function _generateMOAS_
 ```
