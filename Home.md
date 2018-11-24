@@ -1,7 +1,7 @@
 # Introduction
 We aim at approximating the following optimization problem
 ![original problem](http://mathurl.com/y9ynemqs.png)  
-where ![x0](http://mathurl.com/232uu9z.png) is the initial state of the system, Q and R define the running cost, A, B the system's dynamics, and C_x, C_u, and b the constraints. 
+where ![x0](http://mathurl.com/232uu9z.png) is the initial state of the system, Q and R define the running cost, A, B the system's dynamics, and C_x, C_u, b_l, and b_u the constraints. 
 In the standard MPC approach, we truncate the prediction horizon to obtain a finite&#8209;dimensional optimization problem. 
 
 In the proposed parameterized MPC approach, we approximate the state and input trajectories with basis functions as  
