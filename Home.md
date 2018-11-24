@@ -12,9 +12,10 @@ where ![etas](http://mathurl.com/yaa45s3v.png) are the parameter vectors and ![t
 
 ![M](http://mathurl.com/y82h7elm.png)
 
-for some stable matrix ![M](http://mathurl.com/ybjnyob.png).
-Using the approximation, the optimization problem can be reduced to  
-![reduced problem](http://mathurl.com/yb9bgb7q.png)  
+for some stable matrix ![M](http://mathurl.com/ybjnyob.png). The matrix ![M](http://mathurl.com/ybjnyob.png) can be seen as a design parameter. Using the approximation, the optimization problem can be reduced to
+
+![reduced problem](http://mathurl.com/y9ezljqg.png)
+
 where ![t_star](http://mathurl.com/y88v5ahc.png) is a finite value. The value of ![t_star](http://mathurl.com/y88v5ahc.png) can be calculated using the maximum output admissible set (MOAS) for the parameterized system. The reduced problem is a standard quadratic program with a finite number of dimensions and constraints. In this toolbox, we use an active set method to solve this quadratic program. 
 
 # Example
