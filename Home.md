@@ -18,7 +18,7 @@ for some stable matrix ![M](http://mathurl.com/ybjnyob.png). The matrix ![M](htt
 
 where ![t_star](http://mathurl.com/y88v5ahc.png) is finite. The value of ![t_star](http://mathurl.com/y88v5ahc.png) is related to the maximum output admissible set (MOAS) of a linear system defined by the basis functions and the constraints. The value of ![t_star](http://mathurl.com/y88v5ahc.png) can thus be computed offline. 
 
-The above reduced problem is a standard quadratic program with a finite number of dimensions and constraints. This toolbox implements an active set method to solve the above quadratic program.
+The above optimization problem is a standard quadratic program with a finite number of dimensions and constraints. This toolbox implements an active set method to solve the above quadratic program.
 
 # Example
 This example shows how to use this toolbox to solve MPC problems for a linear time-invariant (LTI) system. The toolbox uses a MATLAB interface to set up the problem. The file _main.m_ gives a stepwise procedure to formulate MPC problems and perform closed loop simulations, which is described here.
