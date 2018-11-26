@@ -83,3 +83,5 @@ MAXITER = 50;       % maximum number of iterations of active-set method
 All the tolerances are absolute. The function initializes the solver with the given settings, and returns a handle to the solver. 
 
 The closed-loop simulation can be run using the function _simulatepdMPC_, which returns the resulting state and input trajectories. These trajectories can be plotted from the _main.m_ file, as shown below. ![Results](https://imgur.com/J9Wfbhu.png)
+
+The input trajectory obtained from parameterized MPC deviates from the optimal solution, which shows bang-bang behavior. This is because in this method, we are trying to approximate the optimal solution using basis functions. 
