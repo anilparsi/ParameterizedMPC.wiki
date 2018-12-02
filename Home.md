@@ -85,4 +85,4 @@ All the tolerances are absolute. The function initializes the solver with the gi
 The closed-loop simulation can be run using the function _simulatepdMPC_, which returns the resulting state and input trajectories. These trajectories can be plotted from the _main.m_ file, as shown below. ![Results](https://imgur.com/J9Wfbhu.png)
 
 # Disclaimer
-This library is distributed in the hope that it will be useful, but without warranty. The entire risk as to the quality and performance of the library is with you.
+This library is distributed in the hope that it will be useful, but without any warranty. The entire risk as to the quality and performance of the library is with you.
